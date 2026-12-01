@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sugarbit | 近未来を描く、宇宙を浮かぶAIデジタルアーティスト</title>
+<meta name="description" content="sugarbit（シュガービット）オフィシャルサイト。近未来を描く、宇宙を浮かぶAIデジタルアーティスト。">
+<meta name="theme-color" content="#15123A">
+<link rel="canonical" href="https://sugarbit.enoki.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sugarbit.enoki.xyz/">
+<meta property="og:site_name" content="sugarbit">
+<meta property="og:title" content="sugarbit | AIデジタルアーティスト">
+<meta property="og:description" content="近未来を描く、宇宙を浮かぶAIデジタルアーティスト">
+<meta property="og:image" content="https://sugarbit.enoki.xyz/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="sugarbit — 近未来を描く、宇宙を浮かぶAIデジタルアーティスト">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="sugarbit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=M+PLUS+Rounded+1c:wght@500;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15123A; --bg2:#0D0B26; --ink:#FFFFFF; --muted:#C9C4F0;
+  --pink:#FF7EB6; --pink-soft:#FFB8D9; --cyan:#7FDCFF; --sugar:#FFF6FA;
+  --line:rgba(127,220,255,.16);
+  --en:'Unbounded','M PLUS Rounded 1c',sans-serif;
+  --ja:'M PLUS Rounded 1c',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ja);font-weight:500;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(127,220,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,220,255,.06) 1px,transparent 1px);background-size:40px 40px}
+body.has-player{padding-bottom:120px}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 星 */
+.stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:.15;animation:twinkle var(--d) ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes twinkle{50%{opacity:.85}}
+
+/* ヘッダー */
+.nav{position:sticky;top:0;z-index:20;background:rgba(21,18,58,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.logo{font-family:var(--en);font-weight:800;font-size:22px;letter-spacing:-.02em;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.logo span,.pink{color:var(--pink)}
+.nav ul{list-style:none;display:flex;flex-wrap:wrap;margin:0;padding:0}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--muted);text-decoration:none;font-family:var(--en);font-size:12px;letter-spacing:.14em}
+.nav ul a:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.install{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--pink);background:transparent;color:var(--pink-soft);font-family:var(--ja);font-weight:800;font-size:12px;cursor:pointer}
+.install:hover{background:rgba(255,126,182,.12)}
+.install[hidden]{display:none}
+@media (display-mode:standalone){.nav{padding-top:env(safe-area-inset-top)}}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ヒーロー */
+.hero{min-height:calc(100vh - 61px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:32px;padding:48px 0 80px}
+.binary{font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:var(--cyan);margin:0}
+.catch{font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:1.6;margin:20px 0 0}
+.catch .br{display:inline-block}
+.hero h1{font-family:var(--en);font-weight:800;font-size:clamp(56px,7.2vw,104px);line-height:1;letter-spacing:-.035em;margin:24px 0 0}
+.kana{font-weight:800;letter-spacing:.3em;color:var(--pink-soft);font-size:15px;margin:14px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-family:var(--en);font-weight:500;font-size:13px;letter-spacing:.1em;text-decoration:none;border:1px solid var(--cyan);color:var(--cyan);background:transparent;cursor:pointer}
+.btn:hover{background:rgba(127,220,255,.1)}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--bg)}
+.btn.primary:hover{background:var(--pink-soft);border-color:var(--pink-soft)}
+.hero-art svg{width:100%;height:auto;display:block}
+.bits{animation:float 6s ease-in-out infinite}
+.bits.b2{animation-duration:7.5s;animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-16px)}}
+
+/* セクション共通 */
+section.block{padding:96px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-family:var(--en);font-weight:800;font-size:clamp(34px,5vw,56px);letter-spacing:-.02em;line-height:1.1;margin:0}
+.sec-head p{margin:0;color:var(--muted);font-weight:800;letter-spacing:.2em;font-size:14px}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.about p{margin:0 0 1em;font-size:17px}
+.spec{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:15px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px}
+.spec dt{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.1em;padding-top:2px}
+.spec dd{margin:0}
+
+/* Discography */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.filter{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:var(--ja);font-weight:800;font-size:14px;cursor:pointer}
+.filter:hover{color:#fff;border-color:var(--cyan)}
+.filter[aria-pressed="true"]{background:var(--sugar);border-color:var(--sugar);color:var(--bg)}
+.releases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:28px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cover{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;margin:0;background:var(--bg);cursor:pointer}
+.cover[disabled]{cursor:default}
+.cover img,.cover svg{width:100%;height:100%;display:block;object-fit:cover}
+.playbadge{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:var(--pink);color:var(--bg);display:grid;place-items:center;transition:transform .15s}
+.cover:hover .playbadge{transform:scale(1.08)}
+.card-body{padding:20px 20px 16px;display:flex;flex-direction:column;flex:1}
+.type{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--cyan)}
+.card h3{margin:6px 0 0;font-size:20px;font-weight:800;line-height:1.4}
+.date{color:var(--muted);font-size:13px;font-family:var(--mono)}
+.tracks{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.track button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:44px;padding:6px 4px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.track button:hover{color:var(--pink-soft)}
+.track button[disabled]{cursor:default;color:var(--muted)}
+.track .no{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.track .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track .st{font-size:12px;color:var(--muted)}
+.track.playing button,.track.playing .no{color:var(--pink)}
+.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
+.stores a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:12px;font-family:var(--en);letter-spacing:.06em}
+.stores a:hover{color:#fff;border-color:var(--cyan)}
+.empty{color:var(--muted)}
+
+/* Links */
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
+.link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:0 24px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);color:#fff;text-decoration:none;font-family:var(--en);font-weight:500;font-size:16px}
+a.link:hover{border-color:var(--pink);color:var(--pink-soft)}
+.link.off{color:var(--muted)}
+.link small{font-family:var(--ja);font-size:12px;color:var(--muted)}
+
+/* フッター */
+footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:18px}
+
+/* プレイヤー */
+.player{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:980px;margin:0 auto;background:rgba(13,11,38,.97);border:1px solid var(--line);border-radius:18px;padding:10px 14px;display:none;grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"thumb meta ctrl" "seek seek seek";gap:6px 14px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.player.show{display:grid}
+.p-thumb{grid-area:thumb;width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--bg)}
+.p-thumb img,.p-thumb svg{width:100%;height:100%;display:block;object-fit:cover}
+.p-meta{grid-area:meta;min-width:0;line-height:1.4}
+.p-meta strong{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-meta span{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-ctrl{grid-area:ctrl;display:flex;gap:4px;align-items:center}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.icon-btn:hover{background:rgba(127,220,255,.12)}
+.icon-btn.main{background:var(--pink);color:var(--bg);width:48px;height:48px}
+.icon-btn.main:hover{background:var(--pink-soft)}
+.p-seek{grid-area:seek;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.p-seek input{flex:1;accent-color:var(--pink);height:24px;margin:0}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 72px;gap:8px}
+  .hero-art{order:-1;width:100%;max-width:520px;margin:0 auto}
+  .about{grid-template-columns:1fr;gap:32px}
+  section.block{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .star,.bits{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">sugar<span>bit</span></a>
+    <div class="nav-right">
+      <nav aria-label="メインメニュー">
+        <ul>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#discography">DISCOGRAPHY</a></li>
+          <li><a href="#links">LINKS</a></li>
+        </ul>
+      </nav>
+      <button class="install" type="button" id="installBtn" hidden>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>
+        アプリを追加
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="binary" aria-hidden="true">01010011 01000010</p>
+        <p class="catch"><span class="br">近未来を描く、</span><span class="br">宇宙を浮かぶ</span><span class="br">AIデジタルアーティスト</span></p>
+        <h1 id="hero-title">sugar<span class="pink">bit</span></h1>
+        <p class="kana">シュガービット</p>
+        <div class="cta">
+          <button class="btn primary" type="button" id="heroPlay">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            最新曲を聴く
+          </button>
+          <a class="btn" href="#discography">DISCOGRAPHY</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt"></div>
+    </section>
+  </div>
+
+  <section class="block" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="about-title">ABOUT</h2>
+        <p>プロフィール</p>
+      </div>
+      <div class="about">
+        <div>
+          <p>sugarbit（シュガービット）は、AIで生み出されたデジタルアーティスト。</p>
+          <p>[ここにプロフィール文を入れてください。世界観や結成の経緯、音楽性など]</p>
+        </div>
+        <dl class="spec">
+          <dt>NAME</dt><dd>sugarbit / シュガービット</dd>
+          <dt>GENRE</dt><dd>[ジャンル]</dd>
+          <dt>DEBUT</dt><dd>[デビュー年月]</dd>
+          <dt>PRODUCE</dt><dd><a href="https://enoki.xyz">エノキ電気 ENOKI ELECTRONICS</a></dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="discography" aria-labelledby="disco-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="disco-title">DISCOGRAPHY</h2>
+        <p>作品一覧</p>
+      </div>
+      <div class="filters" role="group" aria-label="種類で絞り込み">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button class="filter" type="button" data-filter="single" aria-pressed="false">シングル</button>
+        <button class="filter" type="button" data-filter="album" aria-pressed="false">アルバム</button>
+      </div>
+      <div class="releases" id="releases"></div>
+    </div>
+  </section>
+
+  <section class="block" id="links" aria-labelledby="links-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="links-title">LINKS</h2>
+        <p>配信・SNS</p>
+      </div>
+      <div class="links" id="linkList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">sugar<span>bit</span></a>
+    <span>© <span id="year"></span> sugarbit / Produced by <a href="https://enoki.xyz">エノキ電気</a></span>
+  </div>
+</footer>
+
+<!-- 再生バー -->
+<div class="player" id="player" role="region" aria-label="音楽プレイヤー">
+  <div class="p-thumb" id="pThumb"></div>
+  <div class="p-meta"><strong id="pTitle">-</strong><span id="pSub">-</span></div>
+  <div class="p-ctrl">
+    <button class="icon-btn" type="button" id="pPrev" aria-label="前の曲">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+    </button>
+    <button class="icon-btn main" type="button" id="pToggle" aria-label="再生">
+      <svg id="iconPlay" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg id="iconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <button class="icon-btn" type="button" id="pNext" aria-label="次の曲">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+    </button>
+  </div>
+  <div class="p-seek">
+    <span id="pCur">0:00</span>
+    <label class="sr-only" for="pRange">再生位置</label>
+    <input type="range" id="pRange" min="0" max="1000" value="0">
+    <span id="pDur">0:00</span>
+  </div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* =====================================================================
+   楽曲データ — ここを書き換えるだけでDiscographyに反映されます
+   ---------------------------------------------------------------------
+   type   : 'single' または 'album'
+   title  : 作品タイトル
+   date   : 発売日（表示用の文字列。並び順は配列の順番どおり＝上が新しい）
+   color  : ジャケ写を自動生成するときのアクセントカラー
+   cover  : ジャケ画像のパス（例 'img/single01.jpg'）。空ならキューブ柄を自動生成
+   links  : 配信リンク。空のものは表示されません
+   tracks : 収録曲。src に mp3 のパスを入れると再生できます（空なら「準備中」）
+   ===================================================================== */
+const RELEASES = [
+  {
+    type: 'album',
+    title: '[アルバムタイトル]',
+    date: '[YYYY.MM.DD]',
+    color: '#B79CFF',
+    cover: '',
+    links: { 'Spotify': '', 'Apple Music': '', 'YouTube Music': '' },
+    tracks: [
+      { title: '[曲名1]', src: '' },
+      { title: '[曲名2]', src: '' },
+      { title: '[曲名3]', src: '' },
+      { title: '[曲名4]', src: '' },
+      { title: '[曲名5]', src: '' }
+    ]
+  },
+  {
+    type: 'single',
+    title: '[シングルタイトル2]',
+    date: '[YYYY.MM.DD]',
+    color: '#7CF0B4',
+    cover: '',
+    links: { 'Spotify': '', 'Apple Music': '', 'YouTube Music': '' },
+    tracks: [
+      { title: '[曲名]', src: '' },
+      { title: '[曲名（Instrumental）]', src: '' }
+    ]
+  },
+  {
+    type: 'single',
+    title: '[シングルタイトル1]',
+    date: '[YYYY.MM.DD]',
+    color: '#FF7EB6',
+    cover: '',
+    links: { 'Spotify': '', 'Apple Music': '', 'YouTube Music': '' },
+    tracks: [
+      { title: '[曲名]', src: '' }
+    ]
+  }
+];
+
+/* 配信・SNSリンク（url が空のものは「準備中」表示） */
+const LINKS = [
+  { label: 'Spotify',       url: '' },
+  { label: 'Apple Music',   url: '' },
+  { label: 'YouTube',       url: '' },
+  { label: 'X',             url: '' }
+];
+/* ===================================================================== */
+
+const ARTIST = 'sugarbit';
+const K = Math.sqrt(3) / 2;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+
+/* 角砂糖キューブのSVGを生成 */
+function cubeSVG(accent, opt = {}) {
+  const a = opt.a || 250, cx = 500, cy = 420;
+  const C = [cx, cy], e1 = [-K * a, -.5 * a], e2 = [K * a, -.5 * a], e3 = [0, a];
+  const cell = (u, v, i, j) => {
+    const q = [[0,0],[1,0],[1,1],[0,1]].map(([di, dj]) => [
+      C[0] + (i + di) / 3 * u[0] + (j + dj) / 3 * v[0],
+      C[1] + (i + di) / 3 * u[1] + (j + dj) / 3 * v[1]
+    ]);
+    const mx = q.reduce((s, p) => s + p[0], 0) / 4, my = q.reduce((s, p) => s + p[1], 0) / 4;
+    return q.map(([x, y]) => [mx + (x - mx) * .84, my + (y - my) * .84]);
+  };
+  let s = '';
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    s += `<polygon points="${pts(cell(e1, e2, i, j))}" fill="${i === 1 && j === 2 ? accent : '#FFF6FA'}"/>`;
+    s += `<polygon points="${pts(cell(e1, e3, i, j))}" fill="${i === 2 && j === 0 ? '#FFFFFF' : accent}"/>`;
+    const hole = i === 0 && j === 2;
+    s += `<polygon points="${pts(cell(e2, e3, i, j))}" fill="${hole ? '#15123A' : '#7FDCFF'}"${hole ? ' stroke="#7FDCFF" stroke-width="2"' : ''}/>`;
+  }
+  const mini = (x, y, m) => {
+    const t=[x,y-m], ur=[x+K*m,y-.5*m], lr=[x+K*m,y+.5*m], b=[x,y+m], ll=[x-K*m,y+.5*m], ul=[x-K*m,y-.5*m];
+    return `<polygon points="${pts([[x,y],ul,t,ur])}" fill="#FFF6FA"/>` +
+           `<polygon points="${pts([[x,y],ul,ll,b])}" fill="${accent}"/>` +
+           `<polygon points="${pts([[x,y],ur,lr,b])}" fill="#7FDCFF"/>`;
+  };
+  const bits = opt.bits || [];
+  const g1 = bits.filter((_, i) => i % 2 === 0).map(b => mini(...b)).join('');
+  const g2 = bits.filter((_, i) => i % 2 === 1).map(b => mini(...b)).join('');
+  return s + `<g class="bits">${g1}</g><g class="bits b2">${g2}</g>`;
+}
+
+function coverSVG(r, idx) {
+  const id = 'grid' + idx;
+  return `<svg viewBox="180 100 640 640" aria-hidden="true">
+    <defs><pattern id="${id}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(127,220,255,.12)" stroke-width="1"/></pattern></defs>
+    <rect x="180" y="100" width="640" height="640" fill="#15123A"/><rect x="180" y="100" width="640" height="640" fill="url(#${id})"/>
+    ${cubeSVG(r.color, { a: 230, bits: [[742,190,30],[262,640,16],[775,152,12]] })}
+  </svg>`;
+}
+const coverHTML = (r, idx) => r.cover
+  ? `<img src="${esc(r.cover)}" alt="${esc(r.title)} ジャケット" loading="lazy">`
+  : coverSVG(r, idx);
+
+/* ヒーロー */
+document.getElementById('heroArt').innerHTML =
+  `<svg viewBox="120 60 820 680" role="img" aria-label="ピクセルの角砂糖のイラスト">${cubeSVG('#FF7EB6', { bits: [[790,190,40],[205,640,22],[870,110,26],[150,700,12],[905,168,14]] })}</svg>`;
+
+/* 星 */
+(() => {
+  const box = document.getElementById('stars');
+  let html = '';
+  for (let i = 0; i < 90; i++) {
+    const s = Math.random() < .15 ? 3 : (Math.random() < .5 ? 2 : 1);
+    html += `<span class="star" style="left:${(Math.random()*100).toFixed(2)}%;top:${(Math.random()*100).toFixed(2)}%;width:${s}px;height:${s}px;--d:${(2+Math.random()*4).toFixed(1)}s;--delay:${(-Math.random()*6).toFixed(1)}s"></span>`;
+  }
+  box.innerHTML = html;
+})();
+
+/* Discography */
+const TYPE_LABEL = { single: 'SINGLE', album: 'ALBUM' };
+const relEl = document.getElementById('releases');
+function renderReleases(filter) {
+  const list = RELEASES.map((r, i) => ({ r, i })).filter(({ r }) => filter === 'all' || r.type === filter);
+  if (!list.length) { relEl.innerHTML = '<p class="empty">まだ作品がありません。</p>'; return; }
+  relEl.innerHTML = list.map(({ r, i }) => {
+    const playable = r.tracks.some(t => t.src);
+    const stores = Object.entries(r.links || {}).filter(([, u]) => u)
+      .map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
+    const tracks = r.tracks.map((t, j) => `
+      <li class="track" data-r="${i}" data-t="${j}">
+        <button type="button" ${t.src ? '' : 'disabled'} data-play="${i}:${j}">
+          <span class="no">${String(j + 1).padStart(2, '0')}</span>
+          <span class="t">${esc(t.title)}</span>
+          <span class="st">${t.src ? '' : '準備中'}</span>
+        </button>
+      </li>`).join('');
+    return `
+      <article class="card">
+        <button class="cover" type="button" ${playable ? `data-play="${i}:first"` : 'disabled'} aria-label="${esc(r.title)} を再生">
+          ${coverHTML(r, i)}
+          ${playable ? '<span class="playbadge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>' : ''}
+        </button>
+        <div class="card-body">
+          <span class="type">${TYPE_LABEL[r.type] || r.type}</span>
+          <h3>${esc(r.title)}</h3>
+          <span class="date">${esc(r.date)}</span>
+          <ol class="tracks">${tracks}</ol>
+          ${stores ? `<div class="stores">${stores}</div>` : ''}
+        </div>
+      </article>`;
+  }).join('');
+  markPlaying();
+}
+document.querySelectorAll('.filter').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  renderReleases(b.dataset.filter);
+}));
+relEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-play]');
+  if (!b || b.disabled) return;
+  const [ri, tj] = b.dataset.play.split(':');
+  const r = RELEASES[+ri];
+  const j = tj === 'first' ? r.tracks.findIndex(t => t.src) : +tj;
+  playAt(+ri, j);
+});
+
+/* Links */
+document.getElementById('linkList').innerHTML = LINKS.map(l => l.url
+  ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`
+  : `<span class="link off">${esc(l.label)}<small>準備中</small></span>`).join('');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* プレイヤー */
+const audio = document.getElementById('audio');
+const $ = id => document.getElementById(id);
+const queue = RELEASES.flatMap((r, ri) => r.tracks.map((t, tj) => ({ ri, tj, ...t }))).filter(t => t.src);
+let cur = -1;
+
+function playAt(ri, tj) {
+  const qi = queue.findIndex(q => q.ri === ri && q.tj === tj);
+  if (qi < 0) return;
+  if (qi === cur) { togglePlay(); return; }
+  cur = qi;
+  const q = queue[qi], r = RELEASES[ri];
+  audio.src = q.src;
+  audio.play().catch(() => {});
+  $('pTitle').textContent = q.title;
+  $('pSub').textContent = `${ARTIST} — ${r.title}`;
+  $('pThumb').innerHTML = coverHTML(r, 'p');
+  $('player').classList.add('show');
+  document.body.classList.add('has-player');
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: q.title, artist: ARTIST, album: r.title,
+      artwork: r.cover ? [{ src: new URL(r.cover, location.href).href }] : []
+    });
+  }
+  markPlaying();
+}
+function togglePlay() { if (cur < 0) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
+const step = d => { if (queue.length) { const q = queue[(cur + d + queue.length) % queue.length]; cur = -1; playAt(q.ri, q.tj); } };
+function markPlaying() {
+  document.querySelectorAll('.track').forEach(li => {
+    const on = cur >= 0 && +li.dataset.r === queue[cur].ri && +li.dataset.t === queue[cur].tj;
+    li.classList.toggle('playing', on);
+  });
+}
+const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
+audio.addEventListener('play',  () => { $('iconPlay').style.display = 'none'; $('iconPause').style.display = ''; $('pToggle').setAttribute('aria-label', '一時停止'); });
+audio.addEventListener('pause', () => { $('iconPlay').style.display = ''; $('iconPause').style.display = 'none'; $('pToggle').setAttribute('aria-label', '再生'); });
+audio.addEventListener('timeupdate', () => {
+  $('pCur').textContent = fmt(audio.currentTime);
+  $('pDur').textContent = fmt(audio.duration);
+  if (audio.duration) $('pRange').value = Math.round(audio.currentTime / audio.duration * 1000);
+});
+audio.addEventListener('ended', () => step(1));
+$('pRange').addEventListener('input', e => { if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; });
+$('pToggle').addEventListener('click', togglePlay);
+$('pPrev').addEventListener('click', () => audio.currentTime > 3 ? (audio.currentTime = 0) : step(-1));
+$('pNext').addEventListener('click', () => step(1));
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', togglePlay);
+  navigator.mediaSession.setActionHandler('pause', togglePlay);
+  navigator.mediaSession.setActionHandler('previoustrack', () => step(-1));
+  navigator.mediaSession.setActionHandler('nexttrack', () => step(1));
+}
+
+/* 「最新曲を聴く」= 配列の先頭から最初に再生できる曲 */
+$('heroPlay').addEventListener('click', () => {
+  if (queue.length) { cur = -1; playAt(queue[0].ri, queue[0].tj); }
+  else document.getElementById('discography').scrollIntoView();
+});
+
+renderReleases('all');
+
+/* PWA：Service Worker の登録とインストールボタン */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+let installPrompt = null;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  installBtn.hidden = false;
+});
+installBtn.addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installBtn.hidden = true;
+});
+window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+</script>
+</body>
+</html>
