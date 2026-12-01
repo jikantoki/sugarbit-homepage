@@ -155,11 +155,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 footer .logo{font-size:18px}
 
 /* プレイヤー */
-.player{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:980px;margin:0 auto;background:rgba(13,11,38,.97);border:1px solid var(--line);border-radius:18px;padding:10px 14px;display:none;grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"thumb meta ctrl" "seek seek seek";gap:6px 14px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.player{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:980px;margin:0 auto;background:rgba(13,11,38,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;padding:10px 14px;display:none;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"open ctrl" "seek seek";gap:6px 14px;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.45);cursor:pointer}
 .player.show{display:grid}
-.p-thumb{grid-area:thumb;width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--bg)}
+.p-open{grid-area:open;min-width:0;display:flex;align-items:center;gap:14px;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.p-thumb{flex:0 0 52px;width:52px;height:52px;border-radius:10px;overflow:hidden;background:var(--bg)}
 .p-thumb img,.p-thumb svg{width:100%;height:100%;display:block;object-fit:cover}
-.p-meta{grid-area:meta;min-width:0;line-height:1.4}
+.p-meta{min-width:0;line-height:1.4}
 .p-meta strong{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p-meta span{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .p-ctrl{grid-area:ctrl;display:flex;gap:4px;align-items:center}
@@ -168,7 +169,30 @@ footer .logo{font-size:18px}
 .icon-btn.main{background:var(--pink);color:var(--bg);width:48px;height:48px}
 .icon-btn.main:hover{background:var(--pink-soft)}
 .p-seek{grid-area:seek;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-.p-seek input{flex:1;accent-color:var(--pink);height:24px;margin:0}
+.p-seek input{flex:1;accent-color:var(--pink);height:24px;margin:0;cursor:pointer}
+
+/* 全画面プレイヤー（すりガラス） */
+body.fp-open{overflow:hidden}
+.full-player{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--fp-accent,var(--pink)) 24%,transparent),transparent 62%),rgba(13,11,38,.72);backdrop-filter:blur(32px) saturate(160%);-webkit-backdrop-filter:blur(32px) saturate(160%);transform:translate3d(0,100%,0);opacity:0;visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease,visibility 0s linear .34s;touch-action:none;overscroll-behavior:contain;user-select:none}
+.full-player.open{transform:translate3d(0,0,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .28s ease,visibility 0s}
+.full-player.dragging{transition:none}
+.fp-top{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fp-handle{width:44px;height:5px;border-radius:999px;background:rgba(255,255,255,.28)}
+.fp-bar{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.fp-label{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+.fp-body{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,28px);margin:auto 0}
+.fp-art{width:min(74vw,42dvh,360px);aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--bg);border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.fp-art img,.fp-art svg{width:100%;height:100%;display:block;object-fit:cover}
+.fp-meta{width:100%;text-align:center;min-width:0}
+.fp-meta strong{display:block;font-size:clamp(22px,4.5vw,28px);font-weight:800;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp-meta span{display:block;margin-top:4px;font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fp-seek{width:100%;display:flex;flex-direction:column;gap:6px}
+.fp-seek input{width:100%;accent-color:var(--pink);height:28px;margin:0;cursor:pointer;touch-action:pan-x}
+.fp-times{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.fp-ctrl{display:flex;align-items:center;justify-content:center;gap:24px}
+.fp-ctrl .icon-btn{width:56px;height:56px}
+.fp-ctrl .icon-btn.main{width:72px;height:72px;box-shadow:0 10px 30px rgba(255,126,182,.35)}
+.fp-hint{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);opacity:.75}
 
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 72px;gap:8px}
@@ -180,6 +204,7 @@ footer .logo{font-size:18px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .star,.bits{animation:none}
+  .full-player,.full-player.open{transition:none}
 }
 </style>
 </head>
@@ -365,8 +390,10 @@ footer .logo{font-size:18px}
 
 <!-- 再生バー -->
 <div class="player" id="player" role="region" aria-label="音楽プレイヤー">
-  <div class="p-thumb" id="pThumb"></div>
-  <div class="p-meta"><strong id="pTitle">-</strong><span id="pSub">-</span></div>
+  <button class="p-open" type="button" id="pOpen" aria-label="プレイヤーを全画面表示">
+    <span class="p-thumb" id="pThumb"></span>
+    <span class="p-meta"><strong id="pTitle">-</strong><span id="pSub">-</span></span>
+  </button>
   <div class="p-ctrl">
     <button class="icon-btn" type="button" id="pPrev" aria-label="前の曲">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
@@ -385,6 +412,45 @@ footer .logo{font-size:18px}
     <input type="range" id="pRange" min="0" max="1000" value="0">
     <span id="pDur">0:00</span>
   </div>
+</div>
+
+<!-- 全画面プレイヤー -->
+<div class="full-player" id="fullPlayer" role="dialog" aria-modal="true" aria-labelledby="fpTitle" aria-hidden="true">
+  <div class="fp-top">
+    <div class="fp-handle" aria-hidden="true"></div>
+    <div class="fp-bar">
+      <button class="icon-btn" type="button" id="fpClose" aria-label="プレイヤーを閉じる">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <span class="fp-label" id="fpType">NOW PLAYING</span>
+      <span></span>
+    </div>
+  </div>
+  <div class="fp-body">
+    <div class="fp-art" id="fpArt"></div>
+    <div class="fp-meta">
+      <strong id="fpTitle">-</strong>
+      <span id="fpSub">-</span>
+    </div>
+    <div class="fp-seek">
+      <label class="sr-only" for="fpRange">再生位置</label>
+      <input type="range" id="fpRange" min="0" max="1000" value="0">
+      <div class="fp-times"><span id="fpCur">0:00</span><span id="fpDur">0:00</span></div>
+    </div>
+    <div class="fp-ctrl">
+      <button class="icon-btn" type="button" id="fpPrev" aria-label="前の曲">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+      </button>
+      <button class="icon-btn main" type="button" id="fpToggle" aria-label="再生">
+        <svg id="fpIconPlay" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="fpIconPause" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="fpNext" aria-label="次の曲">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+      </button>
+    </div>
+  </div>
+  <p class="fp-hint" aria-hidden="true">下にスワイプで閉じる</p>
 </div>
 <audio id="audio" preload="none"></audio>
 
@@ -634,13 +700,17 @@ function playAt(ri, tj) {
   cur = qi;
   const q = queue[qi], r = RELEASES[ri];
   audio.src = q.src;
-  $('pCur').textContent = '0:00';
-  $('pDur').textContent = '0:00';
-  $('pRange').value = 0;
+  syncTime(0, NaN);
   audio.play().catch(() => {});
+  const sub = `${ARTIST} — ${r.title}`;
   $('pTitle').textContent = q.title;
-  $('pSub').textContent = `${ARTIST} — ${r.title}`;
+  $('pSub').textContent = sub;
   $('pThumb').innerHTML = coverHTML(r, 'p');
+  $('fpTitle').textContent = q.title;
+  $('fpSub').textContent = sub;
+  $('fpType').textContent = TYPE_LABEL[r.type] || 'NOW PLAYING';
+  $('fpArt').innerHTML = coverHTML(r, 'fp');
+  $('fullPlayer').style.setProperty('--fp-accent', r.color || '#FF7EB6');
   $('player').classList.add('show');
   document.body.classList.add('has-player');
   if ('mediaSession' in navigator) {
@@ -653,6 +723,7 @@ function playAt(ri, tj) {
 }
 function togglePlay() { if (cur < 0) return; audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
 const step = d => { if (queue.length) { const q = queue[(cur + d + queue.length) % queue.length]; cur = -1; playAt(q.ri, q.tj); } };
+const prevTrack = () => audio.currentTime > 3 ? (audio.currentTime = 0) : step(-1);
 function markPlaying() {
   document.querySelectorAll('.track').forEach(li => {
     const on = cur >= 0 && +li.dataset.r === queue[cur].ri && +li.dataset.t === queue[cur].tj;
@@ -660,19 +731,93 @@ function markPlaying() {
   });
 }
 const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
-audio.addEventListener('play',  () => { $('iconPlay').style.display = 'none'; $('iconPause').style.display = ''; $('pToggle').setAttribute('aria-label', '一時停止'); });
-audio.addEventListener('pause', () => { $('iconPlay').style.display = ''; $('iconPause').style.display = 'none'; $('pToggle').setAttribute('aria-label', '再生'); });
-audio.addEventListener('loadedmetadata', () => { $('pDur').textContent = fmt(audio.duration); });
-audio.addEventListener('timeupdate', () => {
-  $('pCur').textContent = fmt(audio.currentTime);
-  $('pDur').textContent = fmt(audio.duration);
-  if (audio.duration) $('pRange').value = Math.round(audio.currentTime / audio.duration * 1000);
-});
+function syncPlayState(playing) {
+  [['iconPlay', 'iconPause', 'pToggle'], ['fpIconPlay', 'fpIconPause', 'fpToggle']].forEach(([pId, paId, btnId]) => {
+    $(pId).style.display = playing ? 'none' : '';
+    $(paId).style.display = playing ? '' : 'none';
+    $(btnId).setAttribute('aria-label', playing ? '一時停止' : '再生');
+  });
+}
+function syncTime(curTime, dur) {
+  const cText = fmt(curTime), dText = fmt(dur);
+  const val = dur ? Math.round(curTime / dur * 1000) : 0;
+  $('pCur').textContent = cText;
+  $('fpCur').textContent = cText;
+  $('pDur').textContent = dText;
+  $('fpDur').textContent = dText;
+  $('pRange').value = val;
+  $('fpRange').value = val;
+}
+audio.addEventListener('play',  () => syncPlayState(true));
+audio.addEventListener('pause', () => syncPlayState(false));
+audio.addEventListener('loadedmetadata', () => syncTime(audio.currentTime, audio.duration));
+audio.addEventListener('timeupdate', () => syncTime(audio.currentTime, audio.duration));
 audio.addEventListener('ended', () => step(1));
-$('pRange').addEventListener('input', e => { if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; });
-$('pToggle').addEventListener('click', togglePlay);
-$('pPrev').addEventListener('click', () => audio.currentTime > 3 ? (audio.currentTime = 0) : step(-1));
-$('pNext').addEventListener('click', () => step(1));
+[$('pRange'), $('fpRange')].forEach(el => el.addEventListener('input', e => {
+  if (audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration;
+}));
+[$('pToggle'), $('fpToggle')].forEach(el => el.addEventListener('click', togglePlay));
+[$('pPrev'), $('fpPrev')].forEach(el => el.addEventListener('click', prevTrack));
+[$('pNext'), $('fpNext')].forEach(el => el.addEventListener('click', () => step(1)));
+
+/* 全画面プレイヤー開閉・下スワイプ操作 */
+const fullPlayer = $('fullPlayer');
+function openFullPlayer() {
+  if (cur < 0) return;
+  fullPlayer.style.transform = '';
+  fullPlayer.style.opacity = '';
+  fullPlayer.classList.remove('dragging');
+  fullPlayer.classList.add('open');
+  fullPlayer.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('fp-open');
+}
+function closeFullPlayer() {
+  fullPlayer.classList.remove('dragging', 'open');
+  fullPlayer.style.transform = '';
+  fullPlayer.style.opacity = '';
+  fullPlayer.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('fp-open');
+}
+$('pOpen').addEventListener('click', openFullPlayer);
+$('player').addEventListener('click', e => {
+  if (!e.target.closest('button, input, .p-seek')) openFullPlayer();
+});
+$('fpClose').addEventListener('click', closeFullPlayer);
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && fullPlayer.classList.contains('open')) closeFullPlayer();
+});
+(() => {
+  let startY = 0, startT = 0, dy = 0, pointerId = null;
+  fullPlayer.addEventListener('pointerdown', e => {
+    if (!fullPlayer.classList.contains('open') || e.button > 0) return;
+    if (e.target.closest('button, input, a')) return;
+    pointerId = e.pointerId;
+    startY = e.clientY;
+    startT = Date.now();
+    dy = 0;
+    fullPlayer.setPointerCapture(pointerId);
+    fullPlayer.classList.add('dragging');
+  });
+  fullPlayer.addEventListener('pointermove', e => {
+    if (e.pointerId !== pointerId) return;
+    dy = Math.max(0, e.clientY - startY);
+    fullPlayer.style.transform = `translate3d(0, ${dy}px, 0)`;
+    fullPlayer.style.opacity = String(Math.max(0.35, 1 - dy / (window.innerHeight * 0.85)));
+  });
+  const endDrag = e => {
+    if (e.pointerId !== pointerId) return;
+    if (fullPlayer.hasPointerCapture(pointerId)) fullPlayer.releasePointerCapture(pointerId);
+    pointerId = null;
+    const elapsed = Date.now() - startT;
+    const shouldClose = dy > 110 || (dy > 24 && elapsed < 300);
+    fullPlayer.classList.remove('dragging');
+    if (shouldClose) closeFullPlayer();
+    else { fullPlayer.style.transform = ''; fullPlayer.style.opacity = ''; }
+    dy = 0;
+  };
+  fullPlayer.addEventListener('pointerup', endDrag);
+  fullPlayer.addEventListener('pointercancel', endDrag);
+})();
 if ('mediaSession' in navigator) {
   navigator.mediaSession.setActionHandler('play', togglePlay);
   navigator.mediaSession.setActionHandler('pause', togglePlay);
