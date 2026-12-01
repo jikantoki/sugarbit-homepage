@@ -5,7 +5,7 @@ services:
     container_name: sugarbit-homepage
     restart: unless-stopped
     ports:
-      - "8080:80"   # ホスト側のポートは必要に応じて変更（例 "80:80"）
+      - '7895:80' # ホスト側のポートは必要に応じて変更（例 "80:80"）
     environment:
       - TZ=Asia/Tokyo
     # 音源を後から追加・差し替えしたい場合は、コメントを外すと

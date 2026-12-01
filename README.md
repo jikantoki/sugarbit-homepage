@@ -17,12 +17,12 @@
 
 ## ページ構成
 
-| セクション | 内容 |
-|---|---|
-| トップ | ロゴ、キャッチフレーズ、角砂糖キューブのビジュアル |
-| ABOUT | プロフィール、スペック表 |
+| セクション  | 内容                                                       |
+| ----------- | ---------------------------------------------------------- |
+| トップ      | ロゴ、キャッチフレーズ、角砂糖キューブのビジュアル         |
+| ABOUT       | プロフィール、スペック表                                   |
 | DISCOGRAPHY | 作品一覧（すべて／シングル／アルバムで絞り込み）、曲の再生 |
-| LINKS | 配信サービス・SNSへのリンク |
+| LINKS       | 配信サービス・SNSへのリンク                                |
 
 ## ディレクトリ構成
 
@@ -62,21 +62,22 @@ sugarbit-homepage/
 ```js
 const RELEASES = [
   {
-    type: 'single',               // 'single' または 'album'
+    type: 'single', // 'single' または 'album'
     title: 'シングルタイトル',
-    date: '2026.12.24',           // 表示用の文字列
-    color: '#FF7EB6',             // ジャケを自動生成するときのアクセントカラー
-    cover: 'img/single01.jpg',    // 空 '' ならキューブ柄のジャケを自動生成
-    links: {                      // 空のURLは表示されない
-      'Spotify': 'https://...',
+    date: '2026.12.24', // 表示用の文字列
+    color: '#FF7EB6', // ジャケを自動生成するときのアクセントカラー
+    cover: 'img/single01.jpg', // 空 '' ならキューブ柄のジャケを自動生成
+    links: {
+      // 空のURLは表示されない
+      Spotify: 'https://...',
       'Apple Music': '',
-      'YouTube Music': ''
+      'YouTube Music': '',
     },
     tracks: [
-      { title: '曲名', src: 'music/single01.mp3' }  // src が空なら「準備中」表示
-    ]
-  }
-];
+      { title: '曲名', src: 'music/single01.mp3' }, // src が空なら「準備中」表示
+    ],
+  },
+]
 ```
 
 ### 配信・SNSリンク
@@ -86,8 +87,8 @@ const RELEASES = [
 ```js
 const LINKS = [
   { label: 'Spotify', url: 'https://...' },
-  { label: 'X',       url: 'https://...' }
-];
+  { label: 'X', url: 'https://...' },
+]
 ```
 
 ### プロフィール
@@ -130,14 +131,14 @@ python -m http.server 8000
 ### Docker（Apache）で動かす
 
 ```bash
-# ビルドして起動（http://localhost:8080 で公開）
+# ビルドして起動（http://localhost:7895 で公開）
 docker compose up -d --build
 
 # 停止
 docker compose down
 ```
 
-- ポートは `compose.yml` の `"8080:80"` で変更できます
+- ポートは `compose.yml` の `"7895:80"` で変更できます
 - `index.html` や画像を更新したら `docker compose up -d --build` で再ビルドしてください
 - 音源だけ頻繁に入れ替える場合は、`compose.yml` の `volumes` のコメントを外すと `./music` を直接マウントできます（再ビルド不要）
 - Apache の設定（`docker/sugarbit.conf`）で以下を行っています
