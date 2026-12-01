@@ -1,0 +1,14 @@
+services:
+  sugarbit:
+    build: .
+    image: sugarbit-homepage:latest
+    container_name: sugarbit-homepage
+    restart: unless-stopped
+    ports:
+      - "8080:80"   # ホスト側のポートは必要に応じて変更（例 "80:80"）
+    environment:
+      - TZ=Asia/Tokyo
+    # 音源を後から追加・差し替えしたい場合は、コメントを外すと
+    # ./music フォルダをコンテナに直接マウントできます（再ビルド不要）
+    # volumes:
+    #   - ./music:/usr/local/apache2/htdocs/music:ro

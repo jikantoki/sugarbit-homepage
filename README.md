@@ -44,6 +44,11 @@ sugarbit-homepage/
 │   ├── jacket-1000.jpg   # アーティストジャケ写（1000×1000・Web掲載用）
 │   └── icon-512.png      # SNSプロフィールなどに使える正方形アイコン（512×512）
 ├── music/                # 音源（mp3）※必要になったら作成
+├── Dockerfile            # Apache（httpd）イメージの定義
+├── compose.yml           # Docker Compose 設定
+├── .dockerignore         # イメージに含めないファイル
+├── docker/
+│   └── sugarbit.conf     # Apache の追加設定（MIME・圧縮・キャッシュ・ヘッダー）
 └── README.md
 ```
 
@@ -121,6 +126,26 @@ python -m http.server 8000
 ## デプロイ
 
 静的ファイルを置けるサーバーならどこでも動きます。
+
+### Docker（Apache）で動かす
+
+```bash
+# ビルドして起動（http://localhost:8080 で公開）
+docker compose up -d --build
+
+# 停止
+docker compose down
+```
+
+- ポートは `compose.yml` の `"8080:80"` で変更できます
+- `index.html` や画像を更新したら `docker compose up -d --build` で再ビルドしてください
+- 音源だけ頻繁に入れ替える場合は、`compose.yml` の `volumes` のコメントを外すと `./music` を直接マウントできます（再ビルド不要）
+- Apache の設定（`docker/sugarbit.conf`）で以下を行っています
+  - `.webmanifest` などの MIME タイプ設定
+  - HTML / CSS / JS / SVG の gzip 圧縮
+  - 画像・音源のブラウザキャッシュ、`index.html`・`sw.js`・`manifest.webmanifest` は常に最新を確認（PWAの更新対策）
+  - セキュリティヘッダー付与、ディレクトリ一覧の無効化、`README.md` などへのアクセス拒否
+- **PWA は HTTPS 必須** です。コンテナ自体は HTTP（80番）なので、前段のリバースプロキシ（nginx / Caddy / Cloudflare Tunnel など）で `sugarbit.enoki.xyz` の HTTPS を終端し、このコンテナへ転送してください
 
 ### GitHub Pages を使う場合（例）
 
