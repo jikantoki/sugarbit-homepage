@@ -122,17 +122,19 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 .track .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track .st{font-size:12px;color:var(--muted)}
 .track.playing button,.track.playing .no{color:var(--pink)}
-.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px}
-.stores a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:12px;font-family:var(--en);letter-spacing:.06em}
-.stores a:hover{color:#fff;border-color:var(--cyan)}
 .empty{color:var(--muted)}
 
-/* Links */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
-.link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:0 24px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);color:#fff;text-decoration:none;font-family:var(--en);font-weight:500;font-size:16px}
-a.link:hover{border-color:var(--pink);color:var(--pink-soft)}
-.link.off{color:var(--muted)}
-.link small{font-family:var(--ja);font-size:12px;color:var(--muted)}
+/* Produced（運営情報） */
+.producer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.producer-id{padding:40px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:6px}
+.producer-label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--cyan);margin:0}
+.producer-name{font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:8px 0 0}
+.producer-en{font-family:var(--en);font-weight:500;font-size:14px;letter-spacing:.16em;color:var(--pink-soft);margin:0}
+.producer-info{padding:40px;display:flex;flex-direction:column;gap:24px}
+.producer-info p{margin:0;font-size:16px}
+.producer-info .spec{background:transparent;border:0;border-radius:0;padding:0}
+.producer-info .btn{align-self:flex-start}
+@media (max-width:860px){.producer{grid-template-columns:1fr}.producer-id{border-right:0;border-bottom:1px solid var(--line)}.producer-id,.producer-info{padding:28px}}
 
 /* フッター */
 footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted);font-size:13px}
@@ -179,7 +181,7 @@ footer .logo{font-size:18px}
         <ul>
           <li><a href="#about">ABOUT</a></li>
           <li><a href="#discography">DISCOGRAPHY</a></li>
-          <li><a href="#links">LINKS</a></li>
+          <li><a href="#produced">PRODUCED</a></li>
         </ul>
       </nav>
       <button class="install" type="button" id="installBtn" hidden>
@@ -225,7 +227,7 @@ footer .logo{font-size:18px}
           <dt>NAME</dt><dd>sugarbit / シュガービット</dd>
           <dt>GENRE</dt><dd>[ジャンル]</dd>
           <dt>DEBUT</dt><dd>[デビュー年月]</dd>
-          <dt>PRODUCE</dt><dd><a href="https://enoki.xyz">エノキ電気 ENOKI ELECTRONICS</a></dd>
+          <dt>PRODUCE</dt><dd><a href="#produced">エノキ電気 ENOKI ELECTRONICS</a></dd>
         </dl>
       </div>
     </div>
@@ -246,13 +248,31 @@ footer .logo{font-size:18px}
     </div>
   </section>
 
-  <section class="block" id="links" aria-labelledby="links-title">
+  <section class="block" id="produced" aria-labelledby="produced-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="links-title">LINKS</h2>
-        <p>配信・SNS</p>
+        <h2 id="produced-title">PRODUCED</h2>
+        <p>運営情報</p>
       </div>
-      <div class="links" id="linkList"></div>
+      <div class="producer">
+        <div class="producer-id">
+          <p class="producer-label">PRODUCED BY</p>
+          <p class="producer-name">エノキ電気</p>
+          <p class="producer-en">ENOKI ELECTRONICS</p>
+        </div>
+        <div class="producer-info">
+          <p>sugarbitの楽曲・ビジュアル・ウェブサイトは、エノキ電気が企画・制作・運営しています。</p>
+          <dl class="spec">
+            <dt>運営</dt><dd>エノキ電気 ENOKI ELECTRONICS</dd>
+            <dt>Webサイト</dt><dd><a href="https://enoki.xyz" target="_blank" rel="noopener">enoki.xyz</a></dd>
+            <dt>お問い合わせ</dt><dd>[連絡先（メールアドレスやフォームのURL）]</dd>
+          </dl>
+          <a class="btn" href="https://enoki.xyz" target="_blank" rel="noopener">
+            ENOKI.XYZ
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -298,7 +318,6 @@ footer .logo{font-size:18px}
    date   : 発売日（表示用の文字列。並び順は配列の順番どおり＝上が新しい）
    color  : ジャケ写を自動生成するときのアクセントカラー
    cover  : ジャケ画像のパス（例 'img/single01.jpg'）。空ならキューブ柄を自動生成
-   links  : 配信リンク。空のものは表示されません
    tracks : 収録曲。src に mp3 のパスを入れると再生できます（空なら「準備中」）
    ===================================================================== */
 const RELEASES = [
@@ -308,7 +327,6 @@ const RELEASES = [
     date: '[YYYY.MM.DD]',
     color: '#B79CFF',
     cover: '',
-    links: { 'Spotify': '', 'Apple Music': '', 'YouTube Music': '' },
     tracks: [
       { title: '[曲名1]', src: '' },
       { title: '[曲名2]', src: '' },
@@ -323,7 +341,6 @@ const RELEASES = [
     date: '[YYYY.MM.DD]',
     color: '#7CF0B4',
     cover: '',
-    links: { 'Spotify': '', 'Apple Music': '', 'YouTube Music': '' },
     tracks: [
       { title: '[曲名]', src: '' },
       { title: '[曲名（Instrumental）]', src: '' }
@@ -335,20 +352,12 @@ const RELEASES = [
     date: '[YYYY.MM.DD]',
     color: '#FF7EB6',
     cover: '',
-    links: { 'Spotify': '', 'Apple Music': '', 'YouTube Music': '' },
     tracks: [
       { title: '[曲名]', src: '' }
     ]
   }
 ];
 
-/* 配信・SNSリンク（url が空のものは「準備中」表示） */
-const LINKS = [
-  { label: 'Spotify',       url: '' },
-  { label: 'Apple Music',   url: '' },
-  { label: 'YouTube',       url: '' },
-  { label: 'X',             url: '' }
-];
 /* ===================================================================== */
 
 const ARTIST = 'sugarbit';
@@ -422,8 +431,6 @@ function renderReleases(filter) {
   if (!list.length) { relEl.innerHTML = '<p class="empty">まだ作品がありません。</p>'; return; }
   relEl.innerHTML = list.map(({ r, i }) => {
     const playable = r.tracks.some(t => t.src);
-    const stores = Object.entries(r.links || {}).filter(([, u]) => u)
-      .map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
     const tracks = r.tracks.map((t, j) => `
       <li class="track" data-r="${i}" data-t="${j}">
         <button type="button" ${t.src ? '' : 'disabled'} data-play="${i}:${j}">
@@ -443,7 +450,6 @@ function renderReleases(filter) {
           <h3>${esc(r.title)}</h3>
           <span class="date">${esc(r.date)}</span>
           <ol class="tracks">${tracks}</ol>
-          ${stores ? `<div class="stores">${stores}</div>` : ''}
         </div>
       </article>`;
   }).join('');
@@ -462,10 +468,6 @@ relEl.addEventListener('click', e => {
   playAt(+ri, j);
 });
 
-/* Links */
-document.getElementById('linkList').innerHTML = LINKS.map(l => l.url
-  ? `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`
-  : `<span class="link off">${esc(l.label)}<small>準備中</small></span>`).join('');
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* プレイヤー */
