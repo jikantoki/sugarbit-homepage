@@ -323,37 +323,109 @@ footer .logo{font-size:18px}
 const RELEASES = [
   {
     type: 'album',
-    title: '[アルバムタイトル]',
-    date: '[YYYY.MM.DD]',
+    title: 'float',
+    date: '',
     color: '#B79CFF',
     cover: '',
     tracks: [
-      { title: '[曲名1]', src: '' },
-      { title: '[曲名2]', src: '' },
-      { title: '[曲名3]', src: '' },
-      { title: '[曲名4]', src: '' },
-      { title: '[曲名5]', src: '' }
+      { title: '無重力', src: 'audio/album/float/1.無重力.mp3' },
+      { title: 'Pink Noise', src: 'audio/album/float/2.Pink Noise.mp3' },
+      { title: 'Moon Melt', src: 'audio/album/float/3.Moon Melt.mp3' },
+      { title: 'Party 睡眠', src: 'audio/album/float/4.Party 睡眠.mp3' },
+      { title: 'ゾルピデムトリアゾラム', src: 'audio/album/float/5.ゾルピデムトリアゾラム.mp3' },
+      { title: 'ブルー ラムネ', src: 'audio/album/float/6.ブルー ラムネ.mp3' },
+      { title: 'Digital Love', src: 'audio/album/float/7.Digital Love.mp3' },
+      { title: 'Bubble Sky', src: 'audio/album/float/8.Bubble Sky.mp3' }
     ]
   },
   {
     type: 'single',
-    title: '[シングルタイトル2]',
-    date: '[YYYY.MM.DD]',
-    color: '#7CF0B4',
-    cover: '',
-    tracks: [
-      { title: '[曲名]', src: '' },
-      { title: '[曲名（Instrumental）]', src: '' }
-    ]
-  },
-  {
-    type: 'single',
-    title: '[シングルタイトル1]',
-    date: '[YYYY.MM.DD]',
+    title: 'LOVE SIGNAL',
+    date: '',
     color: '#FF7EB6',
     cover: '',
     tracks: [
-      { title: '[曲名]', src: '' }
+      { title: 'LOVE SIGNAL', src: 'audio/single/LOVE SIGNAL_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'NEON',
+    date: '',
+    color: '#7FDCFF',
+    cover: '',
+    tracks: [
+      { title: 'NEON', src: 'audio/single/NEON_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'Shining Step',
+    date: '',
+    color: '#7CF0B4',
+    cover: '',
+    tracks: [
+      { title: 'Shining Step', src: 'audio/single/Shining Step_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'シンクロ・ループ',
+    date: '',
+    color: '#FFD166',
+    cover: '',
+    tracks: [
+      { title: 'シンクロ・ループ', src: 'audio/single/シンクロ・ループ_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'スキスキエラー',
+    date: '',
+    color: '#FF8FA3',
+    cover: '',
+    tracks: [
+      { title: 'スキスキエラー', src: 'audio/single/スキスキエラー_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'ハカレナイ',
+    date: '',
+    color: '#9BF6FF',
+    cover: '',
+    tracks: [
+      { title: 'ハカレナイ', src: 'audio/single/ハカレナイ_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'ホログラム',
+    date: '',
+    color: '#C77DFF',
+    cover: '',
+    tracks: [
+      { title: 'ホログラム', src: 'audio/single/ホログラム_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'ループプリズム',
+    date: '',
+    color: '#80FFDB',
+    cover: '',
+    tracks: [
+      { title: 'ループプリズム', src: 'audio/single/ループプリズム_ときえのきAI部.mp3' }
+    ]
+  },
+  {
+    type: 'single',
+    title: 'ワンツーステップ',
+    date: '',
+    color: '#FFB8D9',
+    cover: '',
+    tracks: [
+      { title: 'ワンツーステップ', src: 'audio/single/ワンツーステップ_ときえのきAI部.mp3' }
     ]
   }
 ];
@@ -448,7 +520,7 @@ function renderReleases(filter) {
         <div class="card-body">
           <span class="type">${TYPE_LABEL[r.type] || r.type}</span>
           <h3>${esc(r.title)}</h3>
-          <span class="date">${esc(r.date)}</span>
+          ${r.date ? `<span class="date">${esc(r.date)}</span>` : ''}
           <ol class="tracks">${tracks}</ol>
         </div>
       </article>`;
@@ -483,6 +555,9 @@ function playAt(ri, tj) {
   cur = qi;
   const q = queue[qi], r = RELEASES[ri];
   audio.src = q.src;
+  $('pCur').textContent = '0:00';
+  $('pDur').textContent = '0:00';
+  $('pRange').value = 0;
   audio.play().catch(() => {});
   $('pTitle').textContent = q.title;
   $('pSub').textContent = `${ARTIST} — ${r.title}`;
@@ -492,7 +567,7 @@ function playAt(ri, tj) {
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: q.title, artist: ARTIST, album: r.title,
-      artwork: r.cover ? [{ src: new URL(r.cover, location.href).href }] : []
+      artwork: [{ src: new URL(r.cover || 'img/jacket-1000.jpg', location.href).href }]
     });
   }
   markPlaying();
@@ -508,6 +583,7 @@ function markPlaying() {
 const fmt = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00';
 audio.addEventListener('play',  () => { $('iconPlay').style.display = 'none'; $('iconPause').style.display = ''; $('pToggle').setAttribute('aria-label', '一時停止'); });
 audio.addEventListener('pause', () => { $('iconPlay').style.display = ''; $('iconPause').style.display = 'none'; $('pToggle').setAttribute('aria-label', '再生'); });
+audio.addEventListener('loadedmetadata', () => { $('pDur').textContent = fmt(audio.duration); });
 audio.addEventListener('timeupdate', () => {
   $('pCur').textContent = fmt(audio.currentTime);
   $('pDur').textContent = fmt(audio.duration);
