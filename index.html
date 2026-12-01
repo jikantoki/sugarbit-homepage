@@ -98,6 +98,19 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 .spec dt{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.1em;padding-top:2px}
 .spec dd{margin:0}
 
+/* Profile（AIシンガー） */
+.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.profile-card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px;border-top:3px solid var(--accent,var(--cyan))}
+.profile-head{display:flex;align-items:center;gap:16px}
+.profile-avatar{width:84px;height:84px;flex:0 0 84px;border-radius:18px;overflow:hidden;border:2px solid var(--accent,var(--cyan));background:var(--bg)}
+.profile-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.profile-code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent,var(--cyan));margin:0}
+.profile-name{margin:4px 0 0;font-size:24px;font-weight:800;line-height:1.25;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.profile-name span{font-family:var(--en);font-size:12px;font-weight:500;letter-spacing:.16em;color:var(--muted)}
+.profile-bio{margin:0;font-size:15px;color:var(--ink)}
+.profile-spec{margin:auto 0 0;padding:16px 0 0;border:0;border-top:1px solid var(--line);background:transparent;border-radius:0;font-size:14px;gap:8px 16px}
+.profile-spec dt{color:var(--accent,var(--cyan));font-size:12px}
+
 /* Discography */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
 .filter{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:var(--ja);font-weight:800;font-size:14px;cursor:pointer}
@@ -161,6 +174,7 @@ footer .logo{font-size:18px}
   .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 72px;gap:8px}
   .hero-art{order:-1;width:100%;max-width:520px;margin:0 auto}
   .about{grid-template-columns:1fr;gap:32px}
+  .profiles{grid-template-columns:1fr}
   section.block{padding:72px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -180,6 +194,7 @@ footer .logo{font-size:18px}
       <nav aria-label="メインメニュー">
         <ul>
           <li><a href="#about">ABOUT</a></li>
+          <li><a href="#profile">PROFILE</a></li>
           <li><a href="#discography">DISCOGRAPHY</a></li>
           <li><a href="#produced">PRODUCED</a></li>
         </ul>
@@ -229,6 +244,70 @@ footer .logo{font-size:18px}
           <dt>DEBUT</dt><dd>[デビュー年月]</dd>
           <dt>PRODUCE</dt><dd><a href="#produced">エノキ電気 ENOKI ELECTRONICS</a></dd>
         </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="profile" aria-labelledby="profile-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="profile-title">PROFILE</h2>
+        <p>AIシンガー</p>
+      </div>
+      <div class="profiles">
+        <article class="profile-card" style="--accent:#FF7EB6">
+          <div class="profile-head">
+            <div class="profile-avatar">
+              <img src="img/singer-melo.jpg" alt="メロのアイコン" loading="lazy">
+            </div>
+            <div>
+              <p class="profile-code">BIT-01 / LEAD VOCAL</p>
+              <h3 class="profile-name">メロ<span>MELO</span></h3>
+            </div>
+          </div>
+          <p class="profile-bio">弾むリズム感と甘く澄んだハイトーンが魅力のメインボーカル。宇宙に散らばる角砂糖のきらめきのように、ポップでキャッチーな主旋律を歌い上げます。</p>
+          <dl class="spec profile-spec">
+            <dt>VOICE</dt><dd>キャンディ・ハイトーン</dd>
+            <dt>COLOR</dt><dd>シュガーピンク</dd>
+            <dt>STYLE</dt><dd>ポップ＆エネルギッシュ</dd>
+          </dl>
+        </article>
+
+        <article class="profile-card" style="--accent:#7FDCFF">
+          <div class="profile-head">
+            <div class="profile-avatar">
+              <img src="img/singer-sia.jpg" alt="シアのアイコン" loading="lazy">
+            </div>
+            <div>
+              <p class="profile-code">BIT-02 / WHISPER &amp; VOCODER</p>
+              <h3 class="profile-name">シア<span>SIA</span></h3>
+            </div>
+          </div>
+          <p class="profile-bio">息づかいまで溶け込むウィスパーボイスと精密なボコーダーを担当。近未来のネオンや無重力空間に浮かぶ、透明感あふれるデジタルな残響を描き出します。</p>
+          <dl class="spec profile-spec">
+            <dt>VOICE</dt><dd>クリア・ウィスパー</dd>
+            <dt>COLOR</dt><dd>サイバーシアン</dd>
+            <dt>STYLE</dt><dd>ボコーダー／浮遊ハーモニー</dd>
+          </dl>
+        </article>
+
+        <article class="profile-card" style="--accent:#B79CFF">
+          <div class="profile-head">
+            <div class="profile-avatar">
+              <img src="img/singer-noel.jpg" alt="ノエルのアイコン" loading="lazy">
+            </div>
+            <div>
+              <p class="profile-code">BIT-03 / HARMONY &amp; GROOVE</p>
+              <h3 class="profile-name">ノエル<span>NOEL</span></h3>
+            </div>
+          </div>
+          <p class="profile-bio">凛とした芯のあるアルトボイスで、3人ユニゾンの厚みとタイトなグルーヴを支えるクールな存在。ビートの隙間を縫うトークシングやコーラスで楽曲を引き締めます。</p>
+          <dl class="spec profile-spec">
+            <dt>VOICE</dt><dd>シルキー・アルト</dd>
+            <dt>COLOR</dt><dd>コスミックラベンダー</dd>
+            <dt>STYLE</dt><dd>低音ユニゾン／トークシング</dd>
+          </dl>
+        </article>
       </div>
     </div>
   </section>
