@@ -92,8 +92,14 @@ section.block{padding:96px 0;border-top:1px solid var(--line)}
 .sec-head p{margin:0;color:var(--muted);font-weight:800;letter-spacing:.2em;font-size:14px}
 
 /* About */
-.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start}
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
 .about p{margin:0 0 1em;font-size:17px}
+.about-visual{margin:0}
+.about-visual a{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.about-visual img{width:100%;height:auto;display:block;transition:transform .3s}
+.about-visual a:hover img{transform:scale(1.02)}
+.about-visual figcaption{margin-top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--muted)}
+.about-body{display:flex;flex-direction:column;gap:28px}
 .spec{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 24px;font-size:15px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px}
 .spec dt{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.1em;padding-top:2px}
 .spec dd{margin:0}
@@ -198,6 +204,7 @@ body.fp-open{overflow:hidden}
   .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 72px;gap:8px}
   .hero-art{order:-1;width:100%;max-width:520px;margin:0 auto}
   .about{grid-template-columns:1fr;gap:32px}
+  .about-visual{width:100%;max-width:480px;margin:0 auto}
   .profiles{grid-template-columns:1fr}
   section.block{padding:72px 0}
 }
@@ -259,6 +266,13 @@ body.fp-open{overflow:hidden}
         <p>プロフィール</p>
       </div>
       <div class="about">
+        <figure class="about-visual">
+          <a href="img/jacket.png" target="_blank" rel="noopener" aria-label="ジャケ写を高解像度で開く">
+            <img src="img/jacket-1000.jpg" alt="sugarbitのアーティストジャケ写。紺色の方眼の上に、ピンク・水色・白のブロックでできたルービックキューブ風の角砂糖と、sugarbitのロゴ" width="1000" height="1000" loading="lazy">
+          </a>
+          <figcaption>ARTIST VISUAL</figcaption>
+        </figure>
+        <div class="about-body">
         <div>
           <p>Sugarbitはデジタルと宇宙をモチーフに作られました。アイコンのルービックキューブは、角砂糖であり宇宙の星をイメージしています。</p>
           <p>この広い宇宙のどこかに響いているといいな。</p>
@@ -269,6 +283,7 @@ body.fp-open{overflow:hidden}
           <dt>FORMED</dt><dd>2026年12月1日</dd>
           <dt>PRODUCE</dt><dd><a href="#produced">エノキ電気 ENOKI ELECTRONICS</a></dd>
         </dl>
+        </div>
       </div>
     </div>
   </section>

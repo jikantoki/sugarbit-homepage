@@ -1,6 +1,6 @@
 /* sugarbit Service Worker
    画像やアイコンを差し替えたときは VERSION を上げてください（古いキャッシュが消えます） */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `sugarbit-${VERSION}`;
 
 /* 最初にキャッシュしておくファイル（オフラインでもページが開くように） */
